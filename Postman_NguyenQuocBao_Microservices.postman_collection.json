@@ -43,6 +43,62 @@
     {
       "name": "Async demo",
       "request": {"method": "POST", "url": "http://localhost:8082/api/demo/order"}
+    },
+    {
+      "name": "Inventory - Get all",
+      "request": {"method": "GET", "url": "http://localhost:8083/api/inventory"}
+    },
+    {
+      "name": "Inventory - Get by variant",
+      "request": {"method": "GET", "url": "http://localhost:8083/api/inventory/1"}
+    },
+    {
+      "name": "Inventory - Stock in",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"variantId\": 1,\n  \"quantity\": 5,\n  \"type\": \"stock_in\",\n  \"referenceType\": \"manual\",\n  \"note\": \"Nhập hàng kiểm thử\"\n}"},
+        "url": "http://localhost:8083/api/inventory/stock-in"
+      }
+    },
+    {
+      "name": "Inventory - Transactions",
+      "request": {"method": "GET", "url": "http://localhost:8083/api/inventory/transactions"}
+    },
+    {
+      "name": "Customer - Get all",
+      "request": {"method": "GET", "url": "http://localhost:8084/api/customers"}
+    },
+    {
+      "name": "Customer - Create",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Khách hàng mới\",\n  \"email\": \"new@example.test\",\n  \"phone\": \"0901234567\",\n  \"password\": \"123456\",\n  \"role\": \"customer\",\n  \"status\": \"active\"\n}"},
+        "url": "http://localhost:8084/api/customers"
+      }
+    },
+    {
+      "name": "Customer - Contact",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Khách hàng\",\n  \"email\": \"customer@example.test\",\n  \"phone\": \"0901234567\",\n  \"subject\": \"Hỏi kích cỡ\",\n  \"message\": \"Cửa hàng tư vấn kích cỡ giúp tôi\"\n}"},
+        "url": "http://localhost:8084/api/contacts"
+      }
+    },
+    {
+      "name": "Promotion - Get all",
+      "request": {"method": "GET", "url": "http://localhost:8085/api/vouchers"}
+    },
+    {
+      "name": "Promotion - Validate SANCO10",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"code\": \"SANCO10\",\n  \"orderAmount\": 800000\n}"},
+        "url": "http://localhost:8085/api/vouchers/validate"
+      }
     }
   ]
 }
