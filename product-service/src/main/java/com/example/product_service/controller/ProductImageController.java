@@ -8,7 +8,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/product-images")
-@CrossOrigin(origins="*")
 public class ProductImageController {
     private final ProductImageService service;
     public ProductImageController(ProductImageService service) { this.service = service; }

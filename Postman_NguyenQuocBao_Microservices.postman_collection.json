@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "NguyenQuocBao Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Product - Get all",
+      "request": {"method": "GET", "url": "http://localhost:8081/api/products"}
+    },
+    {
+      "name": "Product - Search page",
+      "request": {"method": "GET", "url": "http://localhost:8081/api/products/search?name=Áo&page=0&size=10"}
+    },
+    {
+      "name": "Product - Get detail",
+      "request": {"method": "GET", "url": "http://localhost:8081/api/products/1"}
+    },
+    {
+      "name": "Order - Create",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": 1,\n  \"shippingAddress\": \"123 Nguyen Trai, Ha Noi\",\n  \"items\": [\n    {\"productId\": 1, \"quantity\": 2},\n    {\"productId\": 3, \"quantity\": 1}\n  ]\n}"
+        },
+        "url": "http://localhost:8082/api/orders"
+      }
+    },
+    {
+      "name": "Order - Get product through RestClient",
+      "request": {"method": "GET", "url": "http://localhost:8082/api/orders/product/1"}
+    },
+    {
+      "name": "Order - Get all",
+      "request": {"method": "GET", "url": "http://localhost:8082/api/orders"}
+    },
+    {
+      "name": "Order - Cancel",
+      "request": {"method": "POST", "url": "http://localhost:8082/api/orders/1/cancel"}
+    },
+    {
+      "name": "Async demo",
+      "request": {"method": "POST", "url": "http://localhost:8082/api/demo/order"}
+    }
+  ]
+}

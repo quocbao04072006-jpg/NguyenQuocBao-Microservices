@@ -8,7 +8,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/order-items")
-@CrossOrigin(origins="*")
 public class OrderItemController {
     private final OrderItemService service;
     public OrderItemController(OrderItemService service) { this.service = service; }

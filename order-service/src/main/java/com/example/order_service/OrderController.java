@@ -2,43 +2,45 @@ package com.example.order_service;
 
 import com.example.order_service.entity.SalesOrder;
 import com.example.order_service.service.SalesOrderService;
+import com.example.order_service.dto.CreateOrderRequest;
+import com.example.order_service.dto.ProductResponse;
+import com.example.order_service.dto.OrderResponse;
+import com.example.order_service.client.ProductClient;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.RestClient;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/orders")
-@CrossOrigin(origins = "*")
 public class OrderController {
     private final SalesOrderService service;
-    private final RestClient restClient;
+    private final ProductClient productClient;
 
-    public OrderController(SalesOrderService service, RestClient.Builder builder) {
+    public OrderController(SalesOrderService service, ProductClient productClient) {
         this.service = service;
-        this.restClient = builder.baseUrl("http://localhost:8081").build();
+        this.productClient = productClient;
     }
 
     @GetMapping
-    public List<SalesOrder> getAll() {
+    public List<OrderResponse> getAll() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public SalesOrder getById(@PathVariable Long id) {
+    public OrderResponse getById(@PathVariable Long id) {
         return service.getById(id);
     }
 
     @PostMapping
-    public ResponseEntity<SalesOrder> create(@Valid @RequestBody SalesOrder value) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(value));
+    public ResponseEntity<OrderResponse> create(@Valid @RequestBody CreateOrderRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
     }
 
     @PutMapping("/{id}")
-    public SalesOrder update(@PathVariable Long id, @Valid @RequestBody SalesOrder value) {
+    public OrderResponse update(@PathVariable Long id, @Valid @RequestBody SalesOrder value) {
         return service.update(id, value);
     }
 
@@ -47,9 +49,13 @@ public class OrderController {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+    @PostMapping("/{id}/cancel")
+    public OrderResponse cancel(@PathVariable Long id) {
+        return service.cancel(id);
+    }
 
     @GetMapping("/product/{id}")
-    public String getProduct(@PathVariable Long id) {
-        return restClient.get().uri("/api/products/{id}", id).retrieve().body(String.class);
+    public ProductResponse getProduct(@PathVariable Long id) {
+        return productClient.getById(id);
     }
 }

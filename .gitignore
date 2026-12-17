@@ -3,3 +3,6 @@ target/
 .vscode/
 .env
 *.log
+node_modules/
+frontend/dist/
+frontend/.env
