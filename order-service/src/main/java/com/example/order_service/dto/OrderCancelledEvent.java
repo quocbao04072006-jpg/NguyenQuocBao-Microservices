@@ -7,5 +7,5 @@ public record OrderCancelledEvent(
         Long orderId,
         List<OrderItemEvent> items
 ) {
-    public record OrderItemEvent(Long productId, Integer quantity) {}
+    public record OrderItemEvent(Long productId, Long variantId, Integer quantity) {}
 }

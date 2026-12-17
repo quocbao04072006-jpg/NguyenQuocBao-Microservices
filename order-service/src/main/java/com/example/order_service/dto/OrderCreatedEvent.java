@@ -12,5 +12,5 @@ public record OrderCreatedEvent(
         LocalDateTime createdAt,
         List<OrderItemEvent> items
 ) {
-    public record OrderItemEvent(Long productId, Integer quantity) {}
+    public record OrderItemEvent(Long productId, Long variantId, Integer quantity) {}
 }

@@ -30,12 +30,14 @@ public class OrderCreatedConsumer {
         for (var item : event.items()) {
             Product product = productRepository.findById(item.productId())
                     .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy sản phẩm: " + item.productId()));
-            int remaining = product.getQuantity() - item.quantity();
-            if (remaining < 0) {
+            Integer remaining = productRepository.findAvailableQuantity(item.productId());
+            if (remaining == null || remaining < item.quantity()) {
                 throw new IllegalArgumentException("Tồn kho không đủ cho sản phẩm: " + item.productId());
             }
-            product.setQuantity(remaining);
-            productRepository.save(product);
+            int updated = productRepository.consumeStock(item.productId(), item.quantity());
+            if (updated == 0) {
+                throw new IllegalArgumentException("Không thể cập nhật tồn kho cho sản phẩm: " + item.productId());
+            }
         }
     }
 }

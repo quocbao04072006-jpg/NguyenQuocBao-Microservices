@@ -28,8 +28,7 @@ public class OrderCancelledConsumer {
         for (var item : event.items()) {
             Product product = productRepository.findById(item.productId())
                     .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy sản phẩm: " + item.productId()));
-            product.setQuantity(product.getQuantity() + item.quantity());
-            productRepository.save(product);
+            productRepository.restoreStock(item.productId(), item.quantity());
         }
     }
 }

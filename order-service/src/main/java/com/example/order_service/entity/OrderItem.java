@@ -21,6 +21,9 @@ public class OrderItem {
     @Column(name = "product_id", nullable = false)
     private Long productId;
 
+    @Column(name = "variant_id")
+    private Long variantId;
+
     @Min(1)
     @Column(nullable = false)
     private Integer quantity;
@@ -36,6 +39,8 @@ public class OrderItem {
     public void setSalesOrder(SalesOrder salesOrder) { this.salesOrder = salesOrder; }
     public Long getProductId() { return productId; }
     public void setProductId(Long productId) { this.productId = productId; }
+    public Long getVariantId() { return variantId; }
+    public void setVariantId(Long variantId) { this.variantId = variantId; }
     public Integer getQuantity() { return quantity; }
     public void setQuantity(Integer quantity) { this.quantity = quantity; }
     public BigDecimal getUnitPrice() { return unitPrice; }

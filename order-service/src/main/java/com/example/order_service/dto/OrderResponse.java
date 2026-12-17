@@ -10,8 +10,10 @@ public record OrderResponse(
         String status,
         BigDecimal totalAmount,
         String shippingAddress,
+        String voucherCode,
+        BigDecimal discountAmount,
         LocalDateTime createdAt,
         List<OrderItemResponse> items
 ) {
-    public record OrderItemResponse(Long id, Long productId, Integer quantity, BigDecimal unitPrice) {}
+    public record OrderItemResponse(Long id, Long productId, Long variantId, Integer quantity, BigDecimal unitPrice) {}
 }

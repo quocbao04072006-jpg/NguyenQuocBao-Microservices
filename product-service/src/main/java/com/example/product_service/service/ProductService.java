@@ -9,7 +9,10 @@ import com.example.product_service.repository.BrandRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
+import java.util.Locale;
+import java.nio.charset.StandardCharsets;
 
 @Service
 public class ProductService {
@@ -22,9 +25,18 @@ public class ProductService {
         this.brandRepository = brandRepository;
     }
     private ProductResponse toResponse(Product product) {
-        return new ProductResponse(product.getId(), product.getName(), product.getPrice(), product.getQuantity(), product.getDescription(), product.getActive());
+        Integer quantity = repository.findAvailableQuantity(product.getId());
+        return new ProductResponse(product.getId(), normalizeText(product.getName()), product.getPrice(),
+                quantity == null ? 0 : quantity, normalizeText(product.getDescription()), "published".equalsIgnoreCase(product.getStatus()));
     }
     public List<ProductResponse> getAll() { return repository.findAll().stream().map(this::toResponse).toList(); }
+    private String normalizeText(String value) {
+        if (value == null) return null;
+        if (value.contains("Ã") || value.contains("Ä") || value.contains("Â")) {
+            return new String(value.getBytes(StandardCharsets.ISO_8859_1), StandardCharsets.UTF_8);
+        }
+        return value;
+    }
     public Page<ProductResponse> search(String name, Pageable pageable) {
         Page<Product> page = name == null || name.isBlank()
                 ? repository.findAll(pageable)
@@ -46,10 +58,17 @@ public class ProductService {
     private void applyRequest(Product product, ProductRequest request) {
         product.setName(request.name());
         product.setPrice(request.price());
-        product.setQuantity(request.quantity());
         product.setDescription(request.description());
         product.setActive(request.active() == null ? true : request.active());
+        String slugBase = java.text.Normalizer.normalize(request.name(), java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")
+                .toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9]+", "-")
+                .replaceAll("^-|-$", "");
+        product.setSlug((slugBase.isBlank() ? "product" : slugBase) + "-" + System.currentTimeMillis());
+        product.setSku("SKU-" + System.currentTimeMillis());
         if (request.categoryId() != null) product.setCategory(categoryRepository.findById(request.categoryId()).orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy danh mục: " + request.categoryId())));
+        else product.setCategory(categoryRepository.findAll().stream().findFirst().orElse(null));
         if (request.brandId() != null) product.setBrand(brandRepository.findById(request.brandId()).orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy thương hiệu: " + request.brandId())));
     }
     public void delete(Long id) {

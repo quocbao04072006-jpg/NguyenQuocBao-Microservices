@@ -20,7 +20,8 @@ public class OrderEventProducer {
 
     public void sendOrderCreated(SalesOrder order) {
         var items = order.getItems().stream()
-                .map(item -> new OrderCreatedEvent.OrderItemEvent(item.getProductId(), item.getQuantity()))
+                .map(item -> new OrderCreatedEvent.OrderItemEvent(
+                        item.getProductId(), item.getVariantId(), item.getQuantity()))
                 .toList();
         var event = new OrderCreatedEvent(
                 UUID.randomUUID().toString(),

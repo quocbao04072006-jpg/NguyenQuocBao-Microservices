@@ -21,13 +21,22 @@ public class Product {
     private BigDecimal price;
 
     @Min(0)
-    @Column(nullable = false)
+    @Transient
     private Integer quantity;
 
     @Column(length = 2000)
     private String description;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 30)
+    private String status = "published";
+
+    @Column(nullable = false, length = 255)
+    private String slug;
+
+    @Column(nullable = false, length = 255)
+    private String sku;
+
+    @Transient
     private Boolean active = true;
 
     @ManyToOne(fetch = FetchType.EAGER)
@@ -50,7 +59,19 @@ public class Product {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
     public Boolean getActive() { return active; }
-    public void setActive(Boolean active) { this.active = active; }
+    public void setActive(Boolean active) {
+        this.active = active;
+        this.status = Boolean.TRUE.equals(active) ? "published" : "draft";
+    }
+    public String getStatus() { return status; }
+    public void setStatus(String status) {
+        this.status = status;
+        this.active = "published".equalsIgnoreCase(status);
+    }
+    public String getSlug() { return slug; }
+    public void setSlug(String slug) { this.slug = slug; }
+    public String getSku() { return sku; }
+    public void setSku(String sku) { this.sku = sku; }
     public Category getCategory() { return category; }
     public void setCategory(Category category) { this.category = category; }
     public Brand getBrand() { return brand; }
